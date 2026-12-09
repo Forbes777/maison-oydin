@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1A16">
+<meta name="robots" content="noindex">
+<title>Oydin Pay — Maison Oydin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232B1B17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F3D9D3' text-anchor='middle'%3EMO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF6F0;--paper:#F4EADF;--blush:#F2DCD5;--rose:#B85C6E;--choc:#2A1A16;--choc2:#4B342C;--muted:#8C756A;--gold:#B8935F;--ok:#2E9B6A;--tg:#2AABEE;--line:rgba(42,26,22,.1);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--sans);color:var(--choc);background:var(--choc);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.app{max-width:460px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--cream);position:relative;overflow:hidden}
+@media(min-width:520px){body{display:grid;place-items:center;padding:28px 0;background:radial-gradient(1200px 600px at 50% -10%,#4B342C,#1d1210)}.app{min-height:auto;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}}
+
+/* top */
+.top{background:var(--choc);color:var(--cream);padding:18px 22px 64px;position:relative}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:var(--cream);border-radius:28px 28px 0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.brand i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d8b886,#9c7643);color:var(--choc);font-style:normal;font-family:var(--serif);font-size:17px}
+.secure{display:flex;align-items:center;gap:6px;opacity:.75;font-size:12px}
+.merchant{display:flex;align-items:center;gap:14px;margin-top:22px}
+.merchant .ava{width:52px;height:52px;border-radius:50%;background:#1b100d;border:1px solid rgba(214,184,134,.45);display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:#e9cfc6;font-size:21px;flex:none}
+.merchant b{display:block;font-size:17px}
+.merchant small{opacity:.65;font-size:13px}
+.amount{margin-top:20px;font-family:var(--serif);font-size:46px;font-weight:600;line-height:1;letter-spacing:-.01em}
+.amount span{font-family:var(--sans);font-size:17px;font-weight:600;opacity:.7;margin-left:6px}
+.timer{margin-top:10px;font-size:12.5px;opacity:.7;display:flex;align-items:center;gap:6px}
+
+/* screens */
+.screen{display:none;padding:0 20px 26px;flex:1;flex-direction:column;animation:in .5s var(--ease)}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:15px;font-weight:700;margin:4px 2px 12px}
+.items{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:18px}
+.items summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:14px;font-weight:600;cursor:pointer}
+.items summary::-webkit-details-marker{display:none}
+.items summary em{font-style:normal;color:var(--muted);font-weight:500;font-size:13px}
+.items summary em::after{content:" ▾"}
+.items[open] summary em::after{content:" ▴"}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:13.5px;border-top:1px dashed var(--line)}
+.row span:last-child{white-space:nowrap;font-weight:600}
+.row.tot{font-weight:800;font-size:14.5px}
+
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:none;width:250px;height:150px;border-radius:20px;padding:16px 18px;color:#fff;position:relative;scroll-snap-align:center;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s;box-shadow:0 14px 30px -18px rgba(0,0,0,.6);outline:3px solid transparent;outline-offset:3px}
+.card::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-90px;background:rgba(255,255,255,.12)}
+.card.sel{outline-color:var(--rose);transform:translateY(-3px)}
+.card .net{font-weight:800;font-size:15px;letter-spacing:.04em}
+.card .chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#f6dfa6,#c79f55);position:absolute;right:18px;top:16px}
+.card .num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:16px;letter-spacing:.08em}
+.card .foot{display:flex;justify-content:space-between;font-size:11.5px;opacity:.85}
+.c-uz{background:linear-gradient(135deg,#127a7d,#0b4d57)}
+.c-humo{background:linear-gradient(135deg,#2b2b33,#101015)}
+.c-humo .net{color:#ffb347}
+.c-visa{background:linear-gradient(135deg,#25357a,#0f1a46)}
+.c-visa .net{font-style:italic;font-size:19px}
+.bal{font-size:12.5px;color:var(--muted);margin:0 2px 18px;display:flex;justify-content:space-between}
+.bal b{color:var(--choc)}
+
+.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:16px;background:var(--choc);color:var(--cream);font-weight:700;font-size:16px;transition:transform .15s,opacity .2s;margin-top:auto}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn--tg{background:var(--tg);color:#fff}
+.btn--ghost{background:transparent;color:var(--choc);border:1px solid var(--line);margin-top:10px;height:50px;font-weight:600;font-size:15px}
+.note{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center;display:flex;gap:6px;justify-content:center;align-items:center}
+.demo{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--rose);border:1px solid currentColor;border-radius:99px;padding:1px 7px}
+
+/* sms */
+.sms-ill{width:64px;height:64px;border-radius:20px;background:var(--blush);display:grid;place-items:center;margin:6px auto 14px}
+.center{text-align:center}
+.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:6px 8px 22px}
+.otp{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.otp i{width:44px;height:54px;border-radius:13px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700;transition:border-color .2s,transform .2s}
+.otp i.f{border-color:var(--rose);transform:translateY(-2px)}
+.resend{font-size:13px;color:var(--muted);text-align:center;margin-bottom:22px}
+.push{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);width:min(430px,94vw);background:rgba(250,248,246,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px;padding:11px 14px;display:flex;gap:11px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);z-index:20;transition:transform .55s var(--ease);text-align:left;color:var(--choc)}
+.push.on{transform:translate(-50%,0)}
+.push .ic{width:38px;height:38px;border-radius:10px;background:var(--ok);display:grid;place-items:center;flex:none;color:#fff}
+.push b{font-size:13px}
+.push p{font-size:13px;line-height:1.35}
+.push small{float:right;color:var(--muted);font-size:11px}
+
+/* processing */
+.proc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:340px}
+.ring{width:76px;height:76px;border-radius:50%;border:4px solid var(--blush);border-top-color:var(--rose);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proc p{font-weight:600}
+.proc small{color:var(--muted)}
+
+/* success */
+.ok{display:flex;flex-direction:column;align-items:center;margin-top:-6px}
+.ok svg{width:88px;height:88px}
+.ok circle{stroke:var(--ok);stroke-width:3;stroke-dasharray:160;stroke-dashoffset:160;animation:draw .7s var(--ease) forwards}
+.ok path{stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:draw .45s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok h1{font-family:var(--serif);font-size:30px;font-weight:600;margin-top:10px}
+.ok .big{font-size:26px;font-weight:800;margin-top:4px}
+.receipt{background:#fff;border-radius:18px;margin:20px 0 18px;padding:18px 18px 10px;position:relative;border:1px solid var(--line)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:radial-gradient(circle at 7px 0,transparent 6px,#fff 6.5px) 0 0/14px 10px repeat-x}
+.receipt h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.receipt .row{font-size:13px}
+.receipt .row span:first-child{color:var(--muted)}
+.stamp{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-14deg);border:3px solid var(--ok);color:var(--ok);font-weight:800;font-size:30px;letter-spacing:.16em;padding:6px 16px;border-radius:12px;opacity:.13;pointer-events:none;white-space:nowrap}
+.live{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 14px;min-height:18px}
+.live.ok2{color:var(--ok);font-weight:600}
+
+/* error */
+.err{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:360px}
+.err h1{font-family:var(--serif);font-size:30px}
+.err p{color:var(--muted);max-width:300px}
+.confetti{position:fixed;top:-12px;width:8px;height:14px;border-radius:2px;z-index:30;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="bar"><div class="brand"><i>☾</i>Oydin Pay</div><div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-t="secure"></span></div></div>
+    <div class="merchant"><div class="ava">MO</div><div><b>Maison Oydin</b><small id="ordNo"></small></div></div>
+    <div class="amount" id="amount"></div>
+    <div class="timer" id="timer"></div>
+  </header>
+
+  <!-- 1. karta tanlash -->
+  <section class="screen" id="s-pay">
+    <details class="items" id="items"><summary><span data-t="order"></span><em id="itemsCount"></em></summary><div id="itemRows"></div></details>
+    <h2 data-t="choose"></h2>
+    <div class="cards" id="cards"></div>
+    <div class="bal"><span data-t="balance"></span><b id="bal"></b></div>
+    <button class="btn" id="payBtn"></button>
+    <p class="note"><span class="demo">DEMO</span><span data-t="demo"></span></p>
+  </section>
+
+  <!-- 2. SMS kod -->
+  <section class="screen" id="s-sms">
+    <div class="sms-ill"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B85C6E" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+    <h2 class="center" data-t="smsTitle"></h2>
+    <p class="sub center" id="smsSub"></p>
+    <div class="otp" id="otp"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="resend" id="resend"></p>
+    <button class="btn" id="confirmBtn" disabled></button>
+    <button class="btn btn--ghost" id="backBtn" data-t="back"></button>
+  </section>
+
+  <!-- 3. jarayon -->
+  <section class="screen" id="s-proc">
+    <div class="proc"><div class="ring"></div><p id="procText"></p><small data-t="dontClose"></small></div>
+  </section>
+
+  <!-- 4. muvaffaqiyat -->
+  <section class="screen" id="s-ok">
+    <div class="ok">
+      <svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <h1 data-t="success"></h1>
+      <div class="big" id="okAmount"></div>
+    </div>
+    <div class="receipt" id="receipt"></div>
+    <p class="live" id="live"></p>
+    <a class="btn btn--tg" id="tgBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.3 1.6Z"/></svg><span data-t="tg"></span></a>
+    <a class="btn btn--ghost" id="siteBtn" href="./" data-t="site"></a>
+  </section>
+
+  <!-- xato -->
+  <section class="screen" id="s-err">
+    <div class="err"><div style="font-size:44px">⌛</div><h1 id="errTitle"></h1><p id="errText"></p></div>
+    <a class="btn btn--ghost" href="./" data-t="site"></a>
+  </section>
+</div>
+
+<div class="push" id="push"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div><div style="flex:1"><b>OYDIN PAY</b> <small data-t="now"></small><p id="pushText"></p></div></div>
+
+<script>
+/* Oydin Pay — DEMO to'lov sahifasi. Haqiqiy pul yechilmaydi, karta ma'lumoti so'ralmaydi va hech qayerga yuborilmaydi.
+   Ma'lumot QR ichidagi #hash'dan olinadi: {v,id,a,s,x,d,p,i:[[nom,soni,summa]],st,k,b,l,r,t}.
+   To'lovdan keyin relay'ga (ntfy) faqat {id,k,st} yuboriladi — sayt oynasi va bot buni ko'rib "To'landi" deydi. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const L = {
+    uz: { secure: "Himoyalangan to'lov", order: "Buyurtma tarkibi", items: n => `${n} ta mahsulot`, sub: "Mahsulotlar", disc: "Chegirma", del: "Yetkazish", free: "bepul", total: "Jami",
+      choose: "Kartani tanlang", balance: "Mavjud balans", pay: s => `${s} to'lash`, demo: "Namoyish rejimi — haqiqiy pul yechilmaydi",
+      smsTitle: "SMS kodni kiriting", smsSub: m => `Tasdiqlash kodi ${m} raqamiga yuborildi`, resend: s => `Kodni qayta yuborish: 0:${String(s).padStart(2, "0")}`, resendNow: "Kod qayta yuborildi",
+      confirm: "Tasdiqlash", back: "Orqaga", push: (c, s) => `Tasdiqlash kodi: ${c}. Maison Oydin, ${s}. Kodni hech kimga bermang.`, now: "hozir",
+      proc1: "Bank bilan bog'lanilmoqda…", proc2: "To'lov tasdiqlanmoqda…", proc3: "Chek tayyorlanmoqda…", dontClose: "Sahifani yopmang",
+      success: "To'lov muvaffaqiyatli", rcpt: "Elektron chek", rNo: "Chek raqami", rTx: "Tranzaksiya", rDate: "Sana", rCard: "Karta", rTo: "Qabul qiluvchi", rFee: "Komissiya", rSum: "Summa", rOrder: "Buyurtma",
+      paid: "TO'LANGAN", tg: "Chekni Telegram'da olish", site: "Saytga qaytish", live: "Do'konga xabar yuborilmoqda…", liveOk: "✓ Do'kon to'lovni qabul qildi", liveFail: "Telegram'dagi tugmani bosing — chek o'sha yerda",
+      expTitle: "Hisob muddati tugadi", expText: "Bu QR kod 15 daqiqa amal qiladi. Saytdan yoki botdan qaytadan buyurtma bering.", badTitle: "Hisob topilmadi", badText: "QR kod noto'g'ri yoki eskirgan. Do'kondan yangi QR oling.",
+      timer: t => `Hisob amal qiladi: ${t}`, ord: id => `Buyurtma №${id}`, cur: "so'm" },
+    ru: { secure: "Защищённая оплата", order: "Состав заказа", items: n => `${n} поз.`, sub: "Товары", disc: "Скидка", del: "Доставка", free: "бесплатно", total: "Итого",
+      choose: "Выберите карту", balance: "Доступный баланс", pay: s => `Оплатить ${s}`, demo: "Демо-режим — реальные деньги не списываются",
+      smsTitle: "Введите код из SMS", smsSub: m => `Код подтверждения отправлен на ${m}`, resend: s => `Отправить код повторно: 0:${String(s).padStart(2, "0")}`, resendNow: "Код отправлен повторно",
+      confirm: "Подтвердить", back: "Назад", push: (c, s) => `Код подтверждения: ${c}. Maison Oydin, ${s}. Никому не сообщайте код.`, now: "сейчас",
+      proc1: "Связываемся с банком…", proc2: "Подтверждаем платёж…", proc3: "Формируем чек…", dontClose: "Не закрывайте страницу",
+      success: "Оплата прошла успешно", rcpt: "Электронный чек", rNo: "Номер чека", rTx: "Транзакция", rDate: "Дата", rCard: "Карта", rTo: "Получатель", rFee: "Комиссия", rSum: "Сумма", rOrder: "Заказ",
+      paid: "ОПЛАЧЕНО", tg: "Получить чек в Telegram", site: "Вернуться на сайт", live: "Отправляем уведомление магазину…", liveOk: "✓ Магазин получил оплату", liveFail: "Нажмите кнопку Telegram — чек будет там",
+      expTitle: "Срок счёта истёк", expText: "QR-код действует 15 минут. Оформите заказ заново на сайте или в боте.", badTitle: "Счёт не найден", badText: "QR-код неверный или устарел. Получите новый QR в магазине.",
+      timer: t => `Счёт действителен: ${t}`, ord: id => `Заказ №${id}`, cur: "сум" },
+    en: { secure: "Secure payment", order: "Order details", items: n => `${n} items`, sub: "Items", disc: "Discount", del: "Delivery", free: "free", total: "Total",
+      choose: "Choose a card", balance: "Available balance", pay: s => `Pay ${s}`, demo: "Demo mode — no real money is charged",
+      smsTitle: "Enter the SMS code", smsSub: m => `A confirmation code was sent to ${m}`, resend: s => `Resend code in 0:${String(s).padStart(2, "0")}`, resendNow: "Code sent again",
+      confirm: "Confirm", back: "Back", push: (c, s) => `Confirmation code: ${c}. Maison Oydin, ${s}. Do not share this code.`, now: "now",
+      proc1: "Contacting the bank…", proc2: "Confirming payment…", proc3: "Preparing your receipt…", dontClose: "Please keep this page open",
+      success: "Payment successful", rcpt: "E-receipt", rNo: "Receipt no.", rTx: "Transaction", rDate: "Date", rCard: "Card", rTo: "Merchant", rFee: "Fee", rSum: "Amount", rOrder: "Order",
+      paid: "PAID", tg: "Get the receipt in Telegram", site: "Back to the website", live: "Notifying the shop…", liveOk: "✓ The shop received your payment", liveFail: "Tap the Telegram button — your receipt is there",
+      expTitle: "This bill has expired", expText: "The QR code is valid for 15 minutes. Please place the order again.", badTitle: "Bill not found", badText: "The QR code is invalid or outdated. Ask the shop for a new one.",
+      timer: t => `Bill valid for ${t}`, ord: id => `Order #${id}`, cur: "UZS" }
+  };
+  const CARDS = [
+    { cls: "c-uz", net: "UZCARD", num: "8600 •••• •••• 4521", short: "8600 ••4521", bal: 4250000, phone: "+998 •• ••• •• 47" },
+    { cls: "c-humo", net: "HUMO", num: "9860 •••• •••• 0193", short: "9860 ••0193", bal: 1870000, phone: "+998 •• ••• •• 47" },
+    { cls: "c-visa", net: "VISA", num: "4278 •••• •••• 6630", short: "4278 ••6630", bal: 12600000, phone: "+998 •• ••• •• 47" }
+  ];
+  const TTL = 15 * 60 * 1000;
+  let timerId = null;
+
+  // ---- payload
+  let D = null;
+  try {
+    const h = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+    D = JSON.parse(decodeURIComponent(escape(atob(h + "===".slice((h.length + 3) % 4)))));
+  } catch (e) { D = null; }
+  const lang = D && L[D.l] ? D.l : "uz";
+  const t = L[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  const money = n => lang === "en" ? `${Number(n).toLocaleString("en-US")} UZS` : `${Number(n).toLocaleString("ru-RU").replace(/ |,/g, " ")} ${t.cur}`;
+  const show = id => { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  if (!D || !D.id || !(D.a > 0)) { $("#errTitle").textContent = t.badTitle; $("#errText").textContent = t.badText; $("#amount").textContent = "—"; return show("s-err"); }
+
+  $("#ordNo").textContent = t.ord(D.id);
+  $("#amount").innerHTML = lang === "en" ? `${Number(D.a).toLocaleString("en-US")}<span>UZS</span>` : `${Number(D.a).toLocaleString("ru-RU").replace(/ |,/g, " ")}<span>${t.cur}</span>`;
+  const tgUrl = () => `https://t.me/${D.b || "MaisonOydinBot"}?start=` + (D.st ? ((D.st + "-y" + D.k).length <= 64 ? D.st + "-y" + D.k : D.st) : `qp_${D.id}_${D.k}`);
+  const KEY = "oydinpay_" + D.id;
+  const done = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (done) return success(done, true);
+  if (D.t && Date.now() - D.t > TTL) { $("#errTitle").textContent = t.expTitle; $("#errText").textContent = t.expText; return show("s-err"); }
+
+  // ---- order items
+  const items = D.i || [];
+  $("#itemsCount").textContent = t.items(items.reduce((s, i) => s + (i[1] || 1), 0));
+  $("#itemRows").innerHTML = items.map(i => `<div class="row"><span>${esc(i[0])} × ${i[1]}</span><span>${money(i[2])}</span></div>`).join("")
+    + (D.x ? `<div class="row"><span>${t.disc}${D.p ? " (" + esc(D.p) + ")" : ""}</span><span>−${money(D.x)}</span></div>` : "")
+    + `<div class="row"><span>${t.del}</span><span>${D.d ? money(D.d) : t.free}</span></div>`
+    + `<div class="row tot"><span>${t.total}</span><span>${money(D.a)}</span></div>`;
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  // ---- timer
+  const until = (D.t || Date.now()) + TTL;
+  const tick = () => {
+    const left = Math.max(0, until - Date.now());
+    $("#timer").innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>` + t.timer(`${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}`);
+    if (!left && $("#s-pay").classList.contains("on")) { $("#errTitle").textContent = t.expTitle; $("#errText").textContent = t.expText; show("s-err"); }
+  };
+  tick(); timerId = setInterval(tick, 1000);
+
+  // ---- cards
+  let sel = 0;
+  $("#cards").innerHTML = CARDS.map((c, i) => `<button class="card ${c.cls}${i ? "" : " sel"}" data-i="${i}"><div class="net">${c.net}</div><div class="chip"></div><div class="num">${c.num}</div><div class="foot"><span>DEMO CARD</span><span>12/29</span></div></button>`).join("");
+  const setCard = i => { sel = i; document.querySelectorAll(".card").forEach((c, j) => c.classList.toggle("sel", i === j)); $("#bal").textContent = money(CARDS[i].bal); };
+  $("#cards").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) setCard(+c.dataset.i); });
+  setCard(0);
+  $("#payBtn").textContent = t.pay(money(D.a));
+  show("s-pay");
+
+  // ---- SMS
+  let code = "", resendId;
+  $("#payBtn").onclick = async () => {
+    code = String(Math.floor(100000 + Math.random() * 900000));
+    $("#smsSub").textContent = t.smsSub(CARDS[sel].phone);
+    $("#confirmBtn").textContent = t.confirm; $("#confirmBtn").disabled = true;
+    document.querySelectorAll("#otp i").forEach(i => { i.textContent = ""; i.classList.remove("f"); });
+    show("s-sms");
+    let s = 59; $("#resend").textContent = t.resend(s);
+    clearInterval(resendId); resendId = setInterval(() => { s--; $("#resend").textContent = s > 0 ? t.resend(s) : t.resendNow; if (s <= 0) clearInterval(resendId); }, 1000);
+    await sleep(1100);
+    $("#pushText").textContent = t.push(code, money(D.a));
+    $("#push").classList.add("on");
+    if (navigator.vibrate) navigator.vibrate(30);
+    await sleep(1500);
+    const cells = document.querySelectorAll("#otp i");
+    for (let i = 0; i < 6; i++) { cells[i].textContent = code[i]; cells[i].classList.add("f"); await sleep(140); }
+    $("#confirmBtn").disabled = false;
+    await sleep(1200); $("#push").classList.remove("on");
+  };
+  $("#push").onclick = () => $("#push").classList.remove("on");
+  $("#backBtn").onclick = () => { clearInterval(resendId); $("#push").classList.remove("on"); show("s-pay"); };
+
+  // ---- to'lov
+  $("#confirmBtn").onclick = async () => {
+    clearInterval(resendId); $("#push").classList.remove("on");
+    show("s-proc");
+    for (const k of ["proc1", "proc2", "proc3"]) { $("#procText").textContent = t[k]; await sleep(900); }
+    const now = new Date();
+    const rec = {
+      no: String(Math.floor(1e9 + Math.random() * 9e9)),
+      tx: Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase(),
+      at: now.toISOString(), card: CARDS[sel].short, net: CARDS[sel].net
+    };
+    localStorage.setItem(KEY, JSON.stringify(rec));
+    success(rec, false);
+  };
+
+  function success(rec, again) {
+    clearInterval(timerId);
+    $("#timer").textContent = "";
+    $("#okAmount").textContent = money(D.a);
+    const dt = new Date(rec.at);
+    const pad = n => String(n).padStart(2, "0");
+    const when = `${pad(dt.getDate())}.${pad(dt.getMonth() + 1)}.${dt.getFullYear()} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+    $("#receipt").innerHTML = `<h3><span>${t.rcpt}</span><span>Oydin Pay</span></h3>`
+      + [[t.rNo, rec.no], [t.rTx, rec.tx], [t.rDate, when], [t.rOrder, "№" + esc(D.id)], [t.rCard, `${rec.net} ${rec.card}`], [t.rTo, "Maison Oydin"], [t.rFee, money(0)]]
+        .map(([a, b]) => `<div class="row"><span>${a}</span><span>${b}</span></div>`).join("")
+      + `<div class="row tot"><span>${t.rSum}</span><span>${money(D.a)}</span></div><div class="stamp">${t.paid}</div>`;
+    $("#tgBtn").href = tgUrl();
+    show("s-ok");
+    if (!again) { confetti(); if (navigator.vibrate) navigator.vibrate([20, 40, 20]); }
+    notify();
+  }
+
+  // ---- do'konga xabar (sayt oynasi + bot). Shaxsiy ma'lumot yuborilmaydi.
+  async function notify() {
+    const live = $("#live");
+    try { localStorage.setItem("oydinpay_last", JSON.stringify({ id: D.id, k: D.k, ts: Date.now() })); } catch (e) {}
+    if (!D.r) { live.textContent = t.liveFail; return; }
+    live.textContent = t.live;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(D.r, { method: "POST", body: JSON.stringify({ id: D.id, k: D.k, st: D.st || "" }) });
+        if (r.ok) { live.textContent = t.liveOk; live.classList.add("ok2"); return; }
+      } catch (e) {}
+      await sleep(1200 * (i + 1));
+    }
+    live.textContent = t.liveFail;
+  }
+
+  function confetti() {
+    const colors = ["#B85C6E", "#EBC9BF", "#B8935F", "#2E9B6A", "#F2DCD5", "#2A1A16"];
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement("i"); c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw"; c.style.background = colors[i % colors.length];
+      document.body.appendChild(c);
+      c.animate([{ transform: "translate(0,0) rotate(0)" }, { transform: `translate(${(Math.random() - .5) * 200}px,${innerHeight + 40}px) rotate(${(Math.random() - .5) * 1200}deg)` }],
+        { duration: 1700 + Math.random() * 1400, delay: Math.random() * 300, easing: "cubic-bezier(.2,.6,.4,1)" }).onfinish = () => c.remove();
+    }
+  }
+})();
+</script>
+</body>
+</html>

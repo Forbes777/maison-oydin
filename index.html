@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maison Oydin — Pâtisserie, Toshkent</title>
+  <meta name="description" content="Maison Oydin — Toshkentdagi fransuz patisserie: makaron, tortlar, kruassanlar. Onlayn buyurtma va Telegram orqali to'lov.">
+  <meta name="theme-color" content="#FBF6F0">
+  <meta property="og:title" content="Maison Oydin — Pâtisserie">
+  <meta property="og:description" content="Har bir lahza — shirin san'at. Fransuz desertlari, Toshkent bo'ylab yetkazib berish.">
+  <meta property="og:image" content="assets/img/s/hero-a.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232B1B17'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F3D9D3' text-anchor='middle'%3EMO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/s/hero-a.webp" fetchpriority="high">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* preloader faqat sessiyada birinchi marta */
+    try { if (sessionStorage.getItem("ms_seen")) document.documentElement.classList.add("no-preload"); } catch (e) {}
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__logo"><span>Maison</span><em>Oydin</em></div>
+      <div class="preloader__bar"><i id="preBar"></i></div>
+      <p class="preloader__sub">Pâtisserie · Tashkent · <span id="preNum">0</span>%</p>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- Announcement -->
+  <div class="announce"><div class="announce__track"><p data-i18n="announce"></p><p data-i18n="announce" aria-hidden="true"></p></div></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+      <a href="#top" class="logo" aria-label="Maison Oydin">
+        <span class="logo__mark">Maison <em>Oydin</em></span>
+        <span class="logo__sub">Pâtisserie · Tashkent</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#shop" data-i18n="nav.shop"></a>
+        <a href="#signature" data-i18n="nav.signature"></a>
+        <a href="#box" data-i18n="nav.box"></a>
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#faq" data-i18n="nav.faq"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__blob" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="kicker hero-in" style="--d:0" data-i18n="hero.kicker"></p>
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__text hero-in" style="--d:3" data-i18n="hero.text"></p>
+          <div class="hero__ctas hero-in" style="--d:4">
+            <a href="#shop" class="btn btn--dark magnetic"><span data-i18n="hero.cta"></span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#box" class="btn btn--ghost magnetic" data-i18n="hero.cta2"></a>
+          </div>
+          <div class="hero__trust hero-in" style="--d:5">
+            <div><strong>4.9</strong><span class="stars">★★★★★</span><small data-i18n="hero.badge1"></small></div>
+            <div class="sep"></div>
+            <div><strong data-i18n="hero.fast"></strong><small data-i18n="hero.badge3"></small></div>
+            <div class="sep"></div>
+            <div><strong>54</strong><small data-i18n="about.s3"></small></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="arch arch--main hero-arch" id="heroSlides">
+            <img class="slide is-on" src="assets/img/s/hero-a.webp" srcset="assets/img/s/hero-a-m.webp 900w, assets/img/s/hero-a.webp 1600w" sizes="(max-width:960px) 92vw, 46vw" alt="Maison Oydin tort" fetchpriority="high">
+            <img class="slide" src="assets/img/s/hero-b.webp" srcset="assets/img/s/hero-b-m.webp 900w, assets/img/s/hero-b.webp 1600w" sizes="(max-width:960px) 92vw, 46vw" alt="Makaron minorasi" loading="lazy">
+            <img class="slide" src="assets/img/s/gift-scene.webp" srcset="assets/img/s/gift-scene-m.webp 900w, assets/img/s/gift-scene.webp 1600w" sizes="(max-width:960px) 92vw, 46vw" alt="Sovg'a qutisi" loading="lazy">
+            <div class="slide-dots" id="slideDots"><i class="is-on"></i><i></i><i></i></div>
+          </div>
+          <div class="floater f1" data-depth="1.4"><img src="assets/img/c/cut-macaron-pink.webp" alt=""></div>
+          <div class="floater f2" data-depth="0.8"><img src="assets/img/c/cut-macaron-green.webp" alt=""></div>
+          <div class="floater f3" data-depth="2"><img src="assets/img/c/cut-raspberry.webp" alt=""></div>
+          <div class="floater f4" data-depth="1.1"><img src="assets/img/c/cut-strawberry.webp" alt=""></div>
+          <div class="floater f5" data-depth="1.7"><img src="assets/img/c/cut-macaron-vanilla.webp" alt=""></div>
+          <div class="float-card float-card--a hero-in" style="--d:6">
+            <span class="dot"></span><span data-i18n="hero.badge2"></span>
+          </div>
+          <svg class="hero__stamp hero-in" style="--d:7" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+            <g class="stamp-rot"><text><textPath href="#circ">MAISON OYDIN ✦ FAIT MAIN ✦ DEPUIS 2019 ✦ </textPath></text></g>
+            <text x="100" y="112" text-anchor="middle" class="stamp-c">MS</text>
+          </svg>
+        </div>
+      </div>
+      <a class="scroll-cue hero-in" style="--d:8" href="#cats"><span data-i18n="hero.scroll"></span><i></i></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- Categories -->
+    <section class="section cats" id="cats">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <div>
+            <p class="kicker reveal" data-i18n="cats.kicker"></p>
+            <h2 class="title reveal" data-i18n-html="cats.title"></h2>
+          </div>
+        </div>
+        <div class="cats__grid" id="catTiles"></div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="section shop" id="shop">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <div>
+            <p class="kicker reveal" data-i18n="shop.kicker"></p>
+            <h2 class="title reveal" data-i18n-html="shop.title"></h2>
+          </div>
+          <p class="lead reveal" data-i18n="shop.text"></p>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="chips" role="tablist"></div>
+          <div class="toolbar__right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="search" data-i18n-ph="shop.search">
+            </label>
+            <select id="sort" class="select" aria-label="Sort">
+              <option value="pop" data-i18n="sort.pop"></option>
+              <option value="low" data-i18n="sort.low"></option>
+              <option value="high" data-i18n="sort.high"></option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden data-i18n="shop.empty"></p>
+        <div class="more" id="moreWrap">
+          <p class="more__count" id="moreCount"></p>
+          <div class="more__bar"><i id="moreBar"></i></div>
+          <button class="btn btn--ghost magnetic" id="moreBtn"><span data-i18n="shop.more"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature -->
+    <section class="signature" id="signature">
+      <div class="signature__word" aria-hidden="true" data-speed="-0.12">Opéra</div>
+      <div class="container signature__grid">
+        <div class="signature__img rv-img">
+          <img src="assets/img/s/signature.webp" srcset="assets/img/s/signature-m.webp 900w, assets/img/s/signature.webp 1600w" sizes="(max-width:960px) 92vw, 46vw" alt="Opera" loading="lazy" data-speed="0.06">
+          <span class="signature__num">N°&nbsp;01</span>
+        </div>
+        <div class="signature__copy">
+          <p class="kicker kicker--light reveal" data-i18n="sig.kicker"></p>
+          <h2 class="title title--light reveal" data-i18n-html="sig.title"></h2>
+          <p class="signature__text reveal" data-i18n="sig.text"></p>
+          <ul class="signature__list reveal">
+            <li><span>01</span><b data-i18n="sig.p1"></b></li>
+            <li><span>02</span><b data-i18n="sig.p2"></b></li>
+            <li><span>03</span><b data-i18n="sig.p3"></b></li>
+          </ul>
+          <div class="signature__buy reveal">
+            <span class="signature__price" id="sigPrice"></span>
+            <button class="btn btn--light magnetic" data-add="b"><span data-i18n="add"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers (horizontal) -->
+    <section class="best" id="best">
+      <div class="best__pin" id="bestPin">
+        <div class="container best__head">
+          <div>
+            <p class="kicker reveal" data-i18n="best.kicker"></p>
+            <h2 class="title reveal" data-i18n-html="best.title"></h2>
+          </div>
+          <p class="lead reveal" data-i18n="best.text"></p>
+        </div>
+        <div class="best__viewport" id="bestViewport">
+          <div class="best__track" id="bestTrack"></div>
+        </div>
+        <div class="container"><div class="best__progress"><i id="bestProg"></i></div></div>
+      </div>
+    </section>
+
+    <!-- Box builder -->
+    <section class="section boxb" id="box">
+      <div class="container boxb__grid">
+        <div class="boxb__copy">
+          <p class="kicker reveal" data-i18n="box.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="box.title"></h2>
+          <p class="lead reveal" data-i18n="box.text"></p>
+          <div class="flavours reveal" id="flavours"></div>
+          <p class="boxb__hint" data-i18n="box.hint"></p>
+        </div>
+        <div class="boxb__stage reveal">
+          <div class="giftbox" id="giftbox">
+            <div class="giftbox__lid"><span>Maison <em>Oydin</em></span></div>
+            <div class="giftbox__tray" id="boxSlots"></div>
+          </div>
+          <div class="boxb__meter"><div class="boxb__dots" id="boxDots"></div><p class="boxb__status" id="boxStatus"></p></div>
+          <div class="boxb__actions">
+            <button class="btn btn--ghost btn--sm" id="boxRandom"><span data-i18n="box.random"></span></button>
+            <button class="btn btn--ghost btn--sm" id="boxReset"><span data-i18n="box.reset"></span></button>
+          </div>
+          <button class="btn btn--dark btn--block magnetic" id="boxAdd" disabled><span data-i18n="box.add"></span> · <span id="boxPrice"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__copy">
+          <p class="kicker reveal" data-i18n="about.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="about.title"></h2>
+          <p class="lead reveal" data-i18n="about.text"></p>
+          <div class="stats reveal" id="stats">
+            <div><strong data-count="6">0</strong><small data-i18n="about.s1"></small></div>
+            <div><strong data-count="12400" data-suffix="+">0</strong><small data-i18n="about.s2"></small></div>
+            <div><strong data-count="54">0</strong><small data-i18n="about.s3"></small></div>
+            <div><strong data-count="4.9" data-dec="1">0</strong><small data-i18n="about.s4"></small></div>
+          </div>
+        </div>
+        <div class="about__visual">
+          <div class="about__img1 rv-img"><img src="assets/img/s/boutique.webp" srcset="assets/img/s/boutique-m.webp 900w, assets/img/s/boutique.webp 1600w" sizes="(max-width:960px) 92vw, 46vw" alt="Butik" loading="lazy" data-speed="0.05"></div>
+          <div class="about__img2 rv-img" data-speed="-0.08"><img src="assets/img/s/chef-m.webp" alt="Qandolatchi" loading="lazy"></div>
+          <span class="about__badge" aria-hidden="true"><span>fait</span><em>main</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Afternoon tea -->
+    <section class="tea" id="tea">
+      <div class="tea__bg"><img src="assets/img/s/table.webp" srcset="assets/img/s/table-m.webp 900w, assets/img/s/table.webp 1600w" sizes="100vw" alt="" loading="lazy" data-speed="0.12"></div>
+      <div class="container tea__inner">
+        <p class="kicker kicker--light reveal" data-i18n="tea.kicker"></p>
+        <h2 class="title title--light reveal" data-i18n-html="tea.title"></h2>
+        <p class="tea__text reveal" data-i18n="tea.text"></p>
+        <a class="btn btn--light magnetic reveal" id="teaTg" target="_blank" rel="noopener"><span data-i18n="tea.cta"></span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker reveal" data-i18n="how.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="how.title"></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 18h28l-2.4 20.2a3 3 0 0 1-3 2.8H15.4a3 3 0 0 1-3-2.8L10 18Z"/><path d="M17 21v-7a7 7 0 0 1 14 0v7"/></svg></div>
+            <span class="step__n">01</span><h3 data-i18n="how.1t"></h3><p data-i18n="how.1d"></p>
+          </li>
+          <li class="step reveal">
+            <div class="step__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="11" y="7" width="26" height="34" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/></svg></div>
+            <span class="step__n">02</span><h3 data-i18n="how.2t"></h3><p data-i18n="how.2d"></p>
+          </li>
+          <li class="step reveal">
+            <div class="step__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M41 9 6 22.5l11 4L37 13 21 29v10l6-7 8 6 6-29Z" stroke-linejoin="round"/></svg></div>
+            <span class="step__n">03</span><h3 data-i18n="how.3t"></h3><p data-i18n="how.3d"></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Custom cake CTA -->
+    <section class="gift">
+      <div class="container gift__inner rv-wrap">
+        <div class="gift__img"><img src="assets/img/p/strawberry-cake.webp" alt="Tort" data-speed="0.05"></div>
+        <div class="gift__copy">
+          <p class="kicker reveal" data-i18n="gift.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="gift.title"></h2>
+          <p class="lead reveal" data-i18n="gift.text"></p>
+          <a class="btn btn--tg magnetic reveal" id="giftTg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.3 1.6Z"/></svg>
+            <span data-i18n="gift.cta"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker reveal" data-i18n="rev.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="rev.title"></h2>
+        </div>
+        <div class="reviews__grid" id="reviews"></div>
+      </div>
+    </section>
+
+    <!-- Instagram strip -->
+    <section class="insta">
+      <div class="container insta__head">
+        <h2 class="title reveal" data-i18n-html="insta.title"></h2>
+        <a class="insta__handle reveal" id="instaLink" target="_blank" rel="noopener">@maison.oydin</a>
+      </div>
+      <div class="insta__row" id="instaRow"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__grid">
+        <div class="section__head">
+          <p class="kicker reveal" data-i18n="faq.kicker"></p>
+          <h2 class="title reveal" data-i18n-html="faq.title"></h2>
+        </div>
+        <div class="accordion" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="logo logo--light"><span class="logo__mark">Maison <em>Oydin</em></span><span class="logo__sub">Pâtisserie · Tashkent</span></a>
+        <p class="footer__text" data-i18n="foot.text"></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.hours"></h4>
+        <p data-i18n="foot.hoursv"></p>
+        <p id="footAddr"></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.contact"></h4>
+        <p><a id="footPhone"></a></p>
+        <p><a id="footTg" target="_blank" rel="noopener">Telegram</a> · <a id="footIg" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.pay"></h4>
+        <div class="paychips"><span>Click</span><span>Payme</span><span>Uzum</span><span>Visa</span><span>Humo</span><span>Uzcard</span></div>
+      </div>
+    </div>
+    <div class="footer__word" aria-hidden="true">Maison <em>Oydin</em></div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Maison Oydin. <span data-i18n="foot.rights"></span></span>
+      <button class="linkish" id="creditsBtn" data-i18n="foot.credits"></button>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" data-lenis-prevent>
+    <div class="drawer__head">
+      <h3 data-i18n="cart.title"></h3>
+      <button class="icon-btn close" data-close aria-label="Close">×</button>
+    </div>
+    <div class="freebar" id="freebar"><p id="freeText"></p><div class="freebar__track"><span id="freeFill"></span></div></div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <form class="promo" id="promoForm">
+        <input id="promoInput" data-i18n-ph="cart.promo" autocomplete="off">
+        <button type="submit" data-i18n="cart.apply"></button>
+      </form>
+      <div class="totals" id="totals"></div>
+      <button class="btn btn--dark btn--block" id="toCheckout"><span data-i18n="cart.checkout"></span></button>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <div class="modal" id="productModal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__box modal__box--product" role="dialog">
+      <button class="icon-btn close modal__close" data-close aria-label="Close">×</button>
+      <div class="pm" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__box modal__box--checkout" role="dialog">
+      <button class="icon-btn close modal__close" data-close aria-label="Close">×</button>
+      <div class="co">
+        <div class="co__main">
+          <h3 class="co__title" data-i18n="co.title"></h3>
+          <ol class="co__steps" id="coSteps">
+            <li class="is-active"><span>1</span><b data-i18n="co.s1"></b></li>
+            <li><span>2</span><b data-i18n="co.s2"></b></li>
+            <li><span>3</span><b data-i18n="co.s3"></b></li>
+          </ol>
+          <form id="coForm" novalidate>
+            <fieldset class="co__panel is-active" data-step="1">
+              <label class="field"><span data-i18n="co.name"></span><input name="fullname" autocomplete="name" required><em class="err" data-err="fullname"></em></label>
+              <label class="field"><span data-i18n="co.phone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 __ ___ __ __" required><em class="err" data-err="phone"></em></label>
+              <div class="field"><span data-i18n="co.mode"></span>
+                <div class="seg">
+                  <label><input type="radio" name="mode" value="delivery" checked><b data-i18n="co.mDel"></b></label>
+                  <label><input type="radio" name="mode" value="pickup"><b data-i18n="co.mPick"></b></label>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="co__panel" data-step="2">
+              <label class="field" id="addrField"><span data-i18n="co.address"></span><input name="address" data-i18n-ph="co.addressPh" autocomplete="street-address"><em class="err" data-err="address"></em></label>
+              <div class="field"><span data-i18n="co.date"></span><div class="dates" id="dates"></div><em class="err" data-err="date"></em></div>
+              <div class="field"><span data-i18n="co.time"></span>
+                <div class="slots" id="slots"></div>
+              </div>
+              <label class="field"><span data-i18n="co.note"></span><textarea name="note" rows="2" data-i18n-ph="co.notePh"></textarea></label>
+            </fieldset>
+            <fieldset class="co__panel" data-step="3">
+              <p class="field__label" data-i18n="co.pay"></p>
+              <div class="paymethods">
+                <label class="pm-opt pm-opt--wide pm-opt--qr"><input type="radio" name="pay" value="qr" checked><span class="pm-opt__box"><i class="logo-qr"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="7" y="7" width="4" height="4" rx=".6"/><rect x="13" y="7" width="4" height="4" rx=".6"/><rect x="7" y="13" width="4" height="4" rx=".6"/><path d="M13 13h4v4"/></svg></i><span class="pm-opt__txt"><b data-i18n="co.qr"></b><small data-i18n="co.qrSub"></small></span></span></label>
+                <label class="pm-opt"><input type="radio" name="pay" value="click"><span class="pm-opt__box"><i class="logo-click">click</i><small>Click Up</small></span></label>
+                <label class="pm-opt"><input type="radio" name="pay" value="payme"><span class="pm-opt__box"><i class="logo-payme">pay<b>me</b></i><small>Payme</small></span></label>
+                <label class="pm-opt"><input type="radio" name="pay" value="uzum"><span class="pm-opt__box"><i class="logo-uzum">uzum</i><small>Uzum Bank</small></span></label>
+                <label class="pm-opt"><input type="radio" name="pay" value="card"><span class="pm-opt__box"><i class="logo-card">VISA ●●</i><small data-i18n="co.card"></small></span></label>
+                <label class="pm-opt pm-opt--wide"><input type="radio" name="pay" value="cash"><span class="pm-opt__box"><i class="logo-cash">✦</i><small data-i18n="co.cash"></small></span></label>
+              </div>
+              <p class="co__hint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="co.payHint"></span></p>
+            </fieldset>
+            <div class="co__nav">
+              <button type="button" class="btn btn--ghost" id="coBack" data-i18n="co.back"></button>
+              <button type="submit" class="btn btn--dark" id="coNext"><span data-i18n="co.next"></span></button>
+            </div>
+            <p class="co__agree" id="coAgree" data-i18n="co.agree"></p>
+          </form>
+        </div>
+        <aside class="co__summary">
+          <h4 data-i18n="co.summary"></h4>
+          <div id="coItems"></div>
+          <div class="totals" id="coTotals"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Telegram redirect modal -->
+  <div class="modal" id="tgModal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__box modal__box--tg" role="dialog">
+      <div class="tg">
+        <div class="tg__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M15 27l7 7 15-16"/></svg></div>
+        <h3 data-i18n="tg.title"></h3>
+        <p id="tgText"></p>
+        <a class="btn btn--tg btn--block" id="tgLink" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.3 1.6Z"/></svg>
+          <span data-i18n="tg.open"></span></a>
+        <p class="tg__auto" id="tgAuto"></p>
+        <div class="tg__qr"><p data-i18n="tg.qr"></p><div id="qr"></div></div>
+        <button class="linkish" data-close data-i18n="tg.done"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR to'lov modal -->
+  <div class="modal" id="qrModal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__box modal__box--qr" role="dialog">
+      <button class="icon-btn close modal__close" data-close aria-label="Close">×</button>
+      <div class="qrpay" id="qrPay">
+        <div class="qrpay__wait">
+          <p class="eyebrow">Oydin Pay · <span data-i18n="qr.eyebrow"></span></p>
+          <h3 data-i18n="qr.title"></h3>
+          <div class="qrpay__amount" id="qrAmount"></div>
+          <p class="qrpay__order" id="qrOrder"></p>
+          <div class="qrpay__frame"><div id="qrBig"></div><span class="qrpay__logo">☾</span><i class="qrpay__scan"></i></div>
+          <ol class="qrpay__steps"><li data-i18n="qr.s1"></li><li data-i18n="qr.s2"></li><li data-i18n="qr.s3"></li></ol>
+          <p class="qrpay__status"><span class="dot"></span><span data-i18n="qr.waiting"></span> · <span id="qrTimer"></span></p>
+          <a class="btn btn--ghost btn--block" id="qrSame" target="_blank" rel="noopener" data-i18n="qr.same"></a>
+          <p class="qrpay__demo"><b>DEMO</b> <span data-i18n="qr.demo"></span></p>
+        </div>
+        <div class="qrpay__done">
+          <div class="tg__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M15 27l7 7 15-16"/></svg></div>
+          <h3 data-i18n="qr.paid"></h3>
+          <div class="qrpay__amount" id="qrPaidAmount"></div>
+          <p id="qrPaidText"></p>
+          <a class="btn btn--tg btn--block" id="qrTg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.3 1.6Z"/></svg>
+            <span data-i18n="qr.tg"></span></a>
+          <button class="linkish" data-close data-i18n="tg.done"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credits modal -->
+  <div class="modal" id="creditsModal" aria-hidden="true" data-lenis-prevent>
+    <div class="modal__box modal__box--credits" role="dialog">
+      <button class="icon-btn close modal__close" data-close aria-label="Close">×</button>
+      <h3 data-i18n="credits.title"></h3>
+      <p data-i18n="credits.text"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
